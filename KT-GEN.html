@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Таблица с числами</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td {
+            border: 1px solid #000;
+            padding: 12px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <table id="dataTable">
+        <tbody id="tableBody"></tbody>
+    </table>
+    <br>
+    <button onclick="foo()">Добавить число</button>
+
+    <script>
+        function getRandomNumber() {
+            return Math.floor(Math.random() * 100);
+        }
+
+        function createInitialTable() {
+            const tbody = document.getElementById('tableBody');
+            let numbers = [];
+            for (let i = 0; i < 30; i++) {
+                numbers.push(getRandomNumber());
+            }
+            let html = '';
+            const cols = 6;
+            for (let i = 0; i < numbers.length; i += cols) {
+                html += '<tr>';
+                for (let j = 0; j < cols; j++) {
+                    const index = i + j;
+                    if (index < numbers.length) {
+                        const value = numbers[index];
+                        const bgColor = value >= 50 ? ' style="background-color: orange;"' : '';
+                        html += `<td${bgColor}>${value}</td>`;
+                    } else {
+                        html += '<td></td>';
+                    }
+                }
+                html += '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function foo() {
+            const tbody = document.getElementById('tableBody');
+            const rows = tbody.rows;
+            const newNumber = getRandomNumber();
+            const bgColorStyle = newNumber >= 50 ? ' style="background-color: orange;"' : '';
+            const newCellHtml = `<td${bgColorStyle}>${newNumber}</td>`;
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr>${newCellHtml}</tr>`;
+            } else {
+                const lastRow = rows[rows.length - 1];
+                const cellsCount = lastRow.cells.length;
+                if (cellsCount < 6) {
+                    lastRow.innerHTML += newCellHtml;
+                } else {
+                    tbody.innerHTML += `<tr>${newCellHtml}</tr>`;
+                }
+            }
+        }
+
+        createInitialTable();
+    </script>
+</body>
+</html>
